@@ -1,17 +1,17 @@
 {
   "banner_splash": {
-    "id": "ca-app-pub-7988764211742191/5517069377",
+    "id": "ca-app-pub-9405071173323068/4272549706",
     "isEnable": true,
     "reloadIntervalSeconds": 30,
     "enable_ua_check": false
   },
   "inter_splash": {
-    "id": "ca-app-pub-7988764211742191/9484234544",
+    "id": "ca-app-pub-9405071173323068/5745413471",
     "isEnable": true,
     "enable_ua_check": false
   },
   "native_language_1.1": {
-    "id": "ca-app-pub-7988764211742191/8928740317",
+    "id": "ca-app-pub-9405071173323068/8646908981",
     "isEnable": true,
     "colorCTA": "default",
     "heightCTA": 45,
@@ -25,7 +25,7 @@
     "enable_ua_check": false
   },
   "native_language_1.2": {
-    "id": "ca-app-pub-7988764211742191/7942961707",
+    "id": "ca-app-pub-9405071173323068/6842872729",
     "isEnable": true,
     "colorCTA": "default",
     "heightCTA": 45,
@@ -39,7 +39,7 @@
     "enable_ua_check": false
   },
   "native_onboarding_fullscreen_1.1": {
-    "id": "ca-app-pub-7988764211742191/9292662859",
+    "id": "ca-app-pub-9405071173323068/2959468036",
     "isEnable": true,
     "colorCTA": "default",
     "heightCTA": 45,
@@ -53,7 +53,7 @@
     "enable_ua_check": true
   },
   "native_onboarding_fullscreen_1.2": {
-    "id": "ca-app-pub-7988764211742191/9064471687",
+    "id": "ca-app-pub-9405071173323068/6236368063",
     "isEnable": true,
     "colorCTA": "default",
     "heightCTA": 45,
@@ -67,7 +67,7 @@
     "enable_ua_check": true
   },
   "native_onboarding_4": {
-    "id": "ca-app-pub-7988764211742191/3812145005",
+    "id": "ca-app-pub-9405071173323068/7333827318",
     "isEnable": true,
     "colorCTA": "default",
     "heightCTA": 45,
@@ -81,17 +81,17 @@
     "enable_ua_check": false
   },
   "inter_onboarding_4": {
-    "id": "ca-app-pub-7988764211742191/5353417845",
+    "id": "ca-app-pub-9405071173323068/4391969206",
     "isEnable": true,
     "enable_ua_check": false
   },
   "inter_welcome_back": {
-    "id": "ca-app-pub-7988764211742191/8681328309",
+    "id": "ca-app-pub-9405071173323068/1590546045",
     "isEnable": true,
     "enable_ua_check": false
   },
   "native_welcome_back": {
-    "id": "ca-app-pub-7988764211742191/4550511608",
+    "id": "ca-app-pub-9405071173323068/3011438925",
     "isEnable": true,
     "colorCTA": "default",
     "heightCTA": 45,
@@ -105,12 +105,12 @@
     "enable_ua_check": false
   },
   "inter_home": {
-    "id": "ca-app-pub-7988764211742191/7452007113",
+    "id": "ca-app-pub-9405071173323068/2871838123",
     "isEnable": true,
     "enable_ua_check": false
   },
   "native_home": {
-    "id": "ca-app-pub-7988764211742191/6793531568",
+    "id": "ca-app-pub-9405071173323068/6515569668",
     "isEnable": true,
     "colorCTA": "default",
     "heightCTA": 45,
@@ -124,58 +124,58 @@
     "enable_ua_check": false
   },
   "inter_back": {
-    "id": "ca-app-pub-7988764211742191/1349633198",
+    "id": "ca-app-pub-9405071173323068/6603586618",
     "isEnable": true,
     "enable_ua_check": false
   },
   "banner_searching_devices": {
-    "id": "ca-app-pub-7988764211742191/6382468027",
+    "id": "ca-app-pub-9405071173323068/5815238224",
     "isEnable": true,
     "reloadIntervalSeconds": 30,
     "enable_ua_check": false
   },
   "rewarded_screen_mirroring": {
-    "id": "ca-app-pub-7988764211742191/3592653156",
+    "id": "ca-app-pub-9405071173323068/7329957880",
     "isEnable": true,
     "enable_ua_check": false
   },
   "banner_cast_image_collage": {
-    "id": "ca-app-pub-7988764211742191/9774918123",
+    "id": "ca-app-pub-9405071173323068/3189074887",
     "isEnable": true,
     "reloadIntervalSeconds": 30,
     "enable_ua_check": false
   },
   "banner_cast_video_collage": {
-    "id": "ca-app-pub-7988764211742191/3848764482",
+    "id": "ca-app-pub-9405071173323068/3390712877",
     "isEnable": true,
     "reloadIntervalSeconds": 30,
     "enable_ua_check": false
   },
   "banner_channels_collage": {
-    "id": "ca-app-pub-7988764211742191/4970274469",
+    "id": "ca-app-pub-9405071173323068/3977423277",
     "isEnable": true,
     "reloadIntervalSeconds": 30,
     "enable_ua_check": false
   },
   "banner_import_channels_collage": {
-    "id": "ca-app-pub-7988764211742191/7887121389",
+    "id": "ca-app-pub-9405071173323068/2077631200",
     "isEnable": true,
     "reloadIntervalSeconds": 30,
     "enable_ua_check": false
   },
   "inter_import_successful_channels": {
-    "id": "ca-app-pub-7988764211742191/2363331966",
+    "id": "ca-app-pub-9405071173323068/9085892684",
     "isEnable": true,
     "enable_ua_check": false
   },
   "banner_player": {
-    "id": "ca-app-pub-7988764211742191/6774310729",
+    "id": "ca-app-pub-9405071173323068/2077631200",
     "isEnable": true,
     "reloadIntervalSeconds": 30,
     "enable_ua_check": false
   },
   "native_how_to_use": {
-    "id": "ca-app-pub-7988764211742191/2060079637",
+    "id": "ca-app-pub-9405071173323068/6515569668",
     "isEnable": true,
     "colorCTA": "default",
     "heightCTA": 45,
@@ -189,7 +189,7 @@
     "enable_ua_check": false
   },
   "banner_change_language": {
-    "id": "ca-app-pub-7988764211742191/4224320967",
+    "id": "ca-app-pub-9405071173323068/2077631200",
     "isEnable": false,
     "reloadIntervalSeconds": 30,
     "enable_ua_check": false
