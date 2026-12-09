@@ -8,7 +8,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import com.hyper.castwave.R
-import com.hyper.castwave.ads.AdsManager
 import com.hyper.castwave.databinding.CastActivityWebCastBinding
 import com.hyper.castwave.ui.bases.BaseActivity
 import com.hyper.castwave.ui.bases.ext.maybeShowRateAfterFirstWebMirror
@@ -54,11 +53,7 @@ class WebCastActivity : BaseActivity<CastActivityWebCastBinding>() {
             if (viewModel.uiState.value.isMirroring) {
                 viewModel.stop()
             } else {
-                AdsManager.loadAndShowRewardScreenMirroring(
-                    activity = this,
-                    onUserEarnedReward = { requestProjectionConsent() },
-                    onFail = { requestProjectionConsent() },
-                )
+                requestProjectionConsent()
             }
         }
     }

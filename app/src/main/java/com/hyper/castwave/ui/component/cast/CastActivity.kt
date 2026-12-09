@@ -36,11 +36,19 @@ class CastActivity : BaseActivity<CastActivityCastBinding>() {
                 viewModel.disconnect()
                 shouldDisconnectAfterConnect = true
             } else {
-                viewModel.connectDevice(device.id)
+                showRewardThen { viewModel.connectDevice(device.id) }
             }
         },
         onDeviceLongClick = { device -> viewModel.requestPinForDevice(device.id) },
     )
+
+    private fun showRewardThen(action: () -> Unit) {
+        AdsManager.loadAndShowRewardScreenMirroring(
+            activity = this,
+            onUserEarnedReward = { action() },
+            onFail = { action() },
+        )
+    }
 
     fun loadBanner() {
         AdsManager.loadBanner(
@@ -87,7 +95,8 @@ class CastActivity : BaseActivity<CastActivityCastBinding>() {
 
     private fun setupClicks() {
         mBinding.rlBrowserCast.setOnClickListener {
-            navigator.openWebCast(this)        }
+            showRewardThen { navigator.openWebCast(this) }
+        }
         mBinding.toolbar.setBackIconSize(resources.getDimensionPixelSize(R.dimen.cast_cast_toolbar_icon_size))
         mBinding.toolbar.setOnBackClickListener(animated = true) {
             AdsManager.loadAndShowInterBack(this@CastActivity) {
