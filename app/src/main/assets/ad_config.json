@@ -190,7 +190,7 @@
   },
   "banner_change_language": {
     "id": "ca-app-pub-9405071173323068/2077631200",
-    "isEnable": false,
+    "isEnable": true,
     "reloadIntervalSeconds": 30,
     "enable_ua_check": false
   }

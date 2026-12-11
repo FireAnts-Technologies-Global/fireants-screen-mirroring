@@ -94,6 +94,7 @@ class MediaPickerActivity : BaseActivity<CastActivityMediaPickerBinding>() {
         networkMonitor.attach()
         setupViews()
         setupClicks()
+        AdsManager.preloadInterBack(this)
     }
 
     override fun inflateBinding(inflater: LayoutInflater) =

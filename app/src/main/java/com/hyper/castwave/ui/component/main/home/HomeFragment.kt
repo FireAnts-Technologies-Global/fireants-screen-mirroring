@@ -72,6 +72,7 @@ class HomeFragment : BaseFragment<CastFragmentHomeBinding>() {
         showHomeAdLoading()
         mBinding.tvConnectionTitle.isSelected = true
         AdsManager.loadNativeHome(requireActivity(), R.layout.layout_native_ad_medium)
+        AdsManager.preloadInterHome(requireActivity())
         bindFeatureCard(
             itemBinding = mBinding.cardFeaturePhoto,
             iconRes = R.drawable.home_photo,

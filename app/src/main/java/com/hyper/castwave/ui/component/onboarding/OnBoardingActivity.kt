@@ -66,6 +66,12 @@ class OnBoardingActivity : BaseActivity<ActivityOnboardingBinding>() {
                     R.layout.layout_native_onboarding_full
                 )
             }
+
+            AdsManager.loadNativeOnboarding4(
+                this,
+                R.layout.layout_native_onboarding
+            )
+            AdsManager.preloadInterOnboarding4(this)
         }, 100L)
     }
 

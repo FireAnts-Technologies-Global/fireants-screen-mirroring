@@ -122,11 +122,6 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
                 mBinding.flAds,
                 isCollapse = false,
             )
-        } else {
-            AdsManager.loadNativeOnboarding4(
-                this,
-                R.layout.layout_native_onboarding
-            )
         }
     }
 

@@ -75,6 +75,7 @@ class CastActivity : BaseActivity<CastActivityCastBinding>() {
         setupViews()
         setupClicks()
         collectState(stateFlow(), ::renderState)
+        AdsManager.preloadInterBack(this)
     }
 
     override fun inflateBinding(inflater: LayoutInflater) = CastActivityCastBinding.inflate(inflater)

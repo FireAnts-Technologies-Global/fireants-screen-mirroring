@@ -39,6 +39,11 @@ abstract class IptvBaseActivity<VB : ViewDataBinding> : BaseActivityWithBanner<V
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (isHasShowAddWhenBack) AdsManager.preloadInterBack(this)
+    }
+
     override fun onActivityBackPressed() {
         if (supportFragmentManager.backStackEntryCount == 0) {
             if (isHasShowAddWhenBack) {

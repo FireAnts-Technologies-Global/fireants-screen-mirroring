@@ -22,6 +22,7 @@ class WelcomeActivity : BaseActivity<ActivityWelcomeBinding>() {
         super.initViews()
         showWelcomeAdLoading()
         AdsManager.loadNativeWelcome(this, R.layout.layout_native_welcome)
+        AdsManager.preloadInterWelcome(this)
     }
 
     override fun observeData() {

@@ -227,6 +227,7 @@ object AdsManager {
             setCached(null)
             dialog.dismiss()
             ANRAdSdk.getInstance().forceShowInterstitial(context, cached, showCallback, true)
+            preloadInterstitialInternal(context, config, getCached, setCached)
             return
         }
 
@@ -299,6 +300,55 @@ object AdsManager {
         loadAndShowInterstitialInternal(
             context, AdRemoteConfig.inter_import_successful_channels,
             { interImportSuccessfulChannelsAd }, { interImportSuccessfulChannelsAd = it }, onAction,
+        )
+    }
+
+    private fun preloadInterstitialInternal(
+        context: Context,
+        config: AdUnitConfig,
+        getCached: () -> ApInterstitialAd?,
+        setCached: (ApInterstitialAd?) -> Unit,
+    ) {
+        if (!config.isEnable || AppPurchase.getInstance().isPurchased(context)) return
+        if (getCached()?.interstitialAd != null) return
+        ANRAdSdk.getInstance()
+            .getInterstitialAds(context, config.id, object : AdCallback() {
+                override fun onApInterstitialLoad(apInterstitialAd: ApInterstitialAd?) {
+                    super.onApInterstitialLoad(apInterstitialAd)
+                    if (apInterstitialAd != null && apInterstitialAd.isReady) {
+                        setCached(apInterstitialAd)
+                    }
+                }
+            })
+    }
+
+    fun preloadInterHome(context: Context) {
+        preloadInterstitialInternal(
+            context, AdRemoteConfig.inter_home,
+            { interHomeAd }, { interHomeAd = it },
+        )
+    }
+
+    fun preloadInterBack(context: Context) {
+        preloadInterstitialInternal(
+            context, AdRemoteConfig.inter_back,
+            { interBackAd }, { interBackAd = it },
+        )
+    }
+
+    fun preloadInterWelcome(context: Context) {
+        if (!ANRAdSdk.getInstance().shouldDisplayInterWelcomeBack) return
+        preloadInterstitialInternal(
+            context, AdRemoteConfig.inter_welcome_back,
+            { interWelcomeBackAd }, { interWelcomeBackAd = it },
+        )
+    }
+
+    fun preloadInterOnboarding4(context: Context) {
+        if (!ANRAdSdk.getInstance().shouldDisplayInterOnboarding) return
+        preloadInterstitialInternal(
+            context, AdRemoteConfig.inter_onboarding_4,
+            { interOnboarding4Ad }, { interOnboarding4Ad = it },
         )
     }
 
