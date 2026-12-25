@@ -44,6 +44,8 @@ class OnBoardingActivity : BaseActivity<ActivityOnboardingBinding>() {
 
     private val onboardingItems = mutableListOf<OnboardingItem>()
 
+    private var isPage4AdsRequested = false
+
     override fun initViews() {
         initPage()
         initOnboardingItems()
@@ -66,12 +68,6 @@ class OnBoardingActivity : BaseActivity<ActivityOnboardingBinding>() {
                     R.layout.layout_native_onboarding_full
                 )
             }
-
-            AdsManager.loadNativeOnboarding4(
-                this,
-                R.layout.layout_native_onboarding
-            )
-            AdsManager.preloadInterOnboarding4(this)
         }, 100L)
     }
 
@@ -123,6 +119,7 @@ class OnBoardingActivity : BaseActivity<ActivityOnboardingBinding>() {
 
         mBinding.viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
+                requestPage4AdsIfNear(position)
             }
         })
     }
@@ -205,6 +202,22 @@ class OnBoardingActivity : BaseActivity<ActivityOnboardingBinding>() {
         }
     }
 
+    /**
+     * native_onboarding_4 and inter_onboarding_4 are only used on the last page, so request them
+     * once the user is two pages away instead of on entry: users who drop out earlier no longer
+     * leave a loaded-but-never-shown ad behind.
+     */
+    private fun requestPage4AdsIfNear(position: Int) {
+        if (isPage4AdsRequested) return
+        val page4Index = onboardingItems.indexOfFirst { it.isHasNativeOnPage4 }
+        if (page4Index == -1 || position < page4Index - PAGE4_ADS_LOOKAHEAD) return
+        isPage4AdsRequested = true
+        // Both calls bail out for purchased users; the native one also posts FAILED so the
+        // page-4 shimmer is cleared.
+        AdsManager.loadNativeOnboarding4(this, R.layout.layout_native_onboarding)
+        AdsManager.preloadInterOnboarding4(this)
+    }
+
     private fun startNextActivity() {
         AdsManager.loadAndShowInterOnboarding4(this) {
             appSharedPref.firstOnBoarding = false
@@ -214,5 +227,9 @@ class OnBoardingActivity : BaseActivity<ActivityOnboardingBinding>() {
     }
 
     override fun onBackPressed() {
+    }
+
+    companion object {
+        private const val PAGE4_ADS_LOOKAHEAD = 2
     }
 }

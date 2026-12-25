@@ -78,6 +78,10 @@ class CastActivity : BaseActivity<CastActivityCastBinding>() {
         AdsManager.preloadInterBack(this)
     }
 
+    override fun onActivityBackPressed() {
+        AdsManager.loadAndShowInterBack(this) { finish() }
+    }
+
     override fun inflateBinding(inflater: LayoutInflater) = CastActivityCastBinding.inflate(inflater)
     private fun stateFlow() = viewModel.uiState
 
@@ -100,9 +104,7 @@ class CastActivity : BaseActivity<CastActivityCastBinding>() {
         }
         mBinding.toolbar.setBackIconSize(resources.getDimensionPixelSize(R.dimen.cast_cast_toolbar_icon_size))
         mBinding.toolbar.setOnBackClickListener(animated = true) {
-            AdsManager.loadAndShowInterBack(this@CastActivity) {
-                onBackPressed()
-            }
+            onBackPressedDispatcher.onBackPressed()
         }
 
         mBinding.toolbar.setEndAction(

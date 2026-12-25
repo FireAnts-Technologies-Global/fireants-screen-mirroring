@@ -226,8 +226,7 @@ object AdsManager {
         if (cached?.interstitialAd != null) {
             setCached(null)
             dialog.dismiss()
-            ANRAdSdk.getInstance().forceShowInterstitial(context, cached, showCallback, true)
-            preloadInterstitialInternal(context, config, getCached, setCached)
+            ANRAdSdk.getInstance().forceShowInterstitial(context, cached, showCallback, false)
             return
         }
 
@@ -241,19 +240,24 @@ object AdsManager {
                     super.onApInterstitialLoad(apInterstitialAd)
                     handler.removeCallbacks(timeoutRunnable)
                     dialog.dismiss()
+                    if (isActionCalled) {
+                        // Timed out and the user already moved on: keep the ad for the next
+                        // trigger instead of showing it over another screen (or a finished one).
+                        if (apInterstitialAd != null && apInterstitialAd.isReady) {
+                            setCached(apInterstitialAd)
+                        }
+                        return
+                    }
                     if (apInterstitialAd != null && apInterstitialAd.isReady) {
-                        setCached(null)
                         ANRAdSdk.getInstance()
-                            .forceShowInterstitial(context, apInterstitialAd, showCallback, true)
+                            .forceShowInterstitial(context, apInterstitialAd, showCallback, false)
                     } else {
-                        setCached(null)
                         safeAction()
                     }
                 }
 
                 override fun onAdFailedToLoad(i: LoadAdError?) {
                     super.onAdFailedToLoad(i)
-                    setCached(null)
                     handler.removeCallbacks(timeoutRunnable)
                     safeAction()
                 }

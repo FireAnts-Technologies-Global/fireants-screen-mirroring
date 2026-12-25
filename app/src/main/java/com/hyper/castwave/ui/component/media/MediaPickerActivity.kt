@@ -111,7 +111,7 @@ class MediaPickerActivity : BaseActivity<CastActivityMediaPickerBinding>() {
             if (mBinding.flDevices.visibility == View.VISIBLE) {
                 hideDevicesPanel()
             } else {
-                finish()
+                AdsManager.loadAndShowInterBack(this@MediaPickerActivity) { finish() }
             }
         }
     }
@@ -161,9 +161,7 @@ class MediaPickerActivity : BaseActivity<CastActivityMediaPickerBinding>() {
             R.string.cast_media_cast_photo
         mBinding.topBar.setTitle(getString(titleRes))
         mBinding.topBar.setOnBackClickListener(animated = true) {
-            AdsManager.loadAndShowInterBack(this@MediaPickerActivity) {
-                onBackPressed()
-            }
+            onBackPressedDispatcher.onBackPressed()
         }
         mBinding.topBar.setEndAction(
             R.drawable.cast_ic_home_cast_white,

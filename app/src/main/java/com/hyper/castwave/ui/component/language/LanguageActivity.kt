@@ -40,6 +40,7 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
         get() = intent.getBooleanExtra(AppConstants.KEY_SETTING, false)
     private var shouldDelayDoneButton = true
     private var selectedIso = LanguageData.defaultLanguage.iso
+    private var isClickAdRendered = false
 
     private val languageAdapter: LanguageAdapter by lazy {
         LanguageAdapter(
@@ -132,20 +133,32 @@ class LanguageActivity : BaseActivity<ActivityLanguageBinding>() {
             renderLanguageAdState(state)
         }
         AdsManager.nativeLanguageAdLive.observe(this) { ad ->
-            if (ad != null) showNativeLanguage(ad)
+            // native_language_1.1 may arrive after the user already picked a language: still
+            // render it until native_language_1.2 is on screen, so it is not loaded for nothing.
+            if (ad != null && !isClickAdRendered) showNativeLanguage(ad)
         }
     }
 
     private fun listenLanguageClickAd() {
-        AdsManager.nativeLanguageAdLive.removeObservers(this)
+        // Keep the 1.1 ad observer (see listenLanguageAd); only its loading state stops driving the UI.
         AdsManager.nativeLanguageAdStateLive.removeObservers(this)
+        AdsManager.nativeLanguageClickAdLive.removeObservers(this)
         AdsManager.nativeLanguageClickAdStateLive.removeObservers(this)
         showLanguageAdLoading()
         AdsManager.nativeLanguageClickAdStateLive.observe(this) { state ->
-            renderLanguageAdState(state)
+            val languageAd = AdsManager.nativeLanguageAdLive.value
+            when {
+                state == AdsManager.NativeAdLoadState.LOADED -> Unit
+                // While 1.2 is loading, or if it failed, fall back to 1.1 when we have it.
+                !isClickAdRendered && languageAd != null -> showNativeLanguage(languageAd)
+                else -> renderLanguageAdState(state)
+            }
         }
         AdsManager.nativeLanguageClickAdLive.observe(this) { ad ->
-            if (ad != null) showNativeLanguage(ad)
+            if (ad != null) {
+                isClickAdRendered = true
+                showNativeLanguage(ad)
+            }
         }
     }
 
